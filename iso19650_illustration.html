@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO 19650 - Gestion de l'Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 1000px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .illustration {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            margin: 20px 0;
+        }
+
+        .building {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            width: 200px;
+            height: 250px;
+        }
+
+        .building-base {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 180px;
+            height: 200px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .window {
+            position: absolute;
+            width: 25px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            animation: windowLight 3s ease-in-out infinite;
+        }
+
+        @keyframes windowLight {
+            0%, 100% { background: rgba(255, 255, 255, 0.3); }
+            50% { background: rgba(255, 255, 255, 0.7); }
+        }
+
+        .window:nth-child(1) { top: 20px; left: 20px; }
+        .window:nth-child(2) { top: 20px; left: 60px; }
+        .window:nth-child(3) { top: 20px; left: 100px; }
+        .window:nth-child(4) { top: 60px; left: 20px; animation-delay: 0.5s; }
+        .window:nth-child(5) { top: 60px; left: 60px; animation-delay: 0.5s; }
+        .window:nth-child(6) { top: 60px; left: 100px; animation-delay: 0.5s; }
+        .window:nth-child(7) { top: 100px; left: 20px; animation-delay: 1s; }
+        .window:nth-child(8) { top: 100px; left: 60px; animation-delay: 1s; }
+        .window:nth-child(9) { top: 100px; left: 100px; animation-delay: 1s; }
+
+        .roof {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 100px solid transparent;
+            border-right: 100px solid transparent;
+            border-bottom: 40px solid #1e40af;
+        }
+
+        .data-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            animation: pulse 2s ease-in-out infinite;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .data-node:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .node-conception {
+            top: 50px;
+            left: 50px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            animation-delay: 0s;
+        }
+
+        .node-execution {
+            top: 50px;
+            right: 50px;
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+            animation-delay: 0.5s;
+        }
+
+        .node-exploitation {
+            bottom: 50px;
+            left: 50px;
+            background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+            animation-delay: 1s;
+        }
+
+        .node-maintenance {
+            bottom: 50px;
+            right: 50px;
+            background: linear-gradient(135deg, #ec4899 0%, #db2777 100%);
+            animation-delay: 1.5s;
+        }
+
+        .connection-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            transform-origin: left center;
+            animation: dataFlow 3s linear infinite;
+        }
+
+        @keyframes dataFlow {
+            0% { opacity: 0.3; }
+            50% { opacity: 1; }
+            100% { opacity: 0.3; }
+        }
+
+        .icon {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .center-badge {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            border: 3px solid #667eea;
+            border-radius: 50%;
+            width: 100px;
+            height: 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+            z-index: 10;
+        }
+
+        .badge-text {
+            font-size: 18px;
+        }
+
+        .badge-subtext {
+            font-size: 10px;
+            color: #764ba2;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+
+        .card-desc {
+            font-size: 11px;
+            color: #6b7280;
+        }
+
+        h2 {
+            text-align: center;
+            color: #1f2937;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ISO 19650 - Gestion de l'Information BIM</h2>
+        <p class="subtitle">Organisation, échange et sécurisation des données tout au long du cycle de vie</p>
+        
+        <div class="illustration">
+            <div class="building">
+                <div class="building-base">
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="window"></div>
+                    <div class="roof"></div>
+                </div>
+            </div>
+
+            <div class="center-badge">
+                <div class="badge-text">ISO</div>
+                <div class="badge-text">19650</div>
+                <div class="badge-subtext">Norme</div>
+            </div>
+
+            <div class="data-node node-conception">
+                <div class="icon">📐</div>
+                <div>Conception</div>
+            </div>
+
+            <div class="data-node node-execution">
+                <div class="icon">🏗️</div>
+                <div>Exécution</div>
+            </div>
+
+            <div class="data-node node-exploitation">
+                <div class="icon">⚙️</div>
+                <div>Exploitation</div>
+            </div>
+
+            <div class="data-node node-maintenance">
+                <div class="icon">🔧</div>
+                <div>Maintenance</div>
+            </div>
+
+            <svg style="position: absolute; width: 100%; height: 100%; pointer-events: none;">
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:0.3" />
+                        <stop offset="50%" style="stop-color:#667eea;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#667eea;stop-opacity:0.3" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- Lines connecting nodes to center -->
+                <line x1="90" y1="90" x2="50%" y2="50%" stroke="url(#grad1)" stroke-width="2" opacity="0.5">
+                    <animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="3s" repeatCount="indefinite"/>
+                </line>
+                <line x1="calc(100% - 90px)" y1="90" x2="50%" y2="50%" stroke="url(#grad1)" stroke-width="2" opacity="0.5">
+                    <animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="3s" begin="0.5s" repeatCount="indefinite"/>
+                </line>
+                <line x1="90" y1="calc(100% - 90px)" x2="50%" y2="50%" stroke="url(#grad1)" stroke-width="2" opacity="0.5">
+                    <animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="3s" begin="1s" repeatCount="indefinite"/>
+                </line>
+                <line x1="calc(100% - 90px)" y1="calc(100% - 90px)" x2="50%" y2="50%" stroke="url(#grad1)" stroke-width="2" opacity="0.5">
+                    <animate attributeName="stroke-dasharray" from="0,1000" to="1000,0" dur="3s" begin="1.5s" repeatCount="indefinite"/>
+                </line>
+            </svg>
+        </div>
+
+        <div class="info-cards">
+            <div class="info-card">
+                <div class="card-icon">🔄</div>
+                <div class="card-title">Collaboration</div>
+                <div class="card-desc">Amélioration du travail d'équipe et de la coordination</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">📊</div>
+                <div class="card-title">Qualité</div>
+                <div class="card-desc">Données structurées et livrables fiables</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">⚡</div>
+                <div class="card-title">Performance</div>
+                <div class="card-desc">Réduction des retards et des surcoûts</div>
+            </div>
+
+            <div class="info-card">
+                <div class="card-icon">🔒</div>
+                <div class="card-title">Sécurité</div>
+                <div class="card-desc">Protection et traçabilité de l'information</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
